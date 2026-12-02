@@ -1,0 +1,18 @@
+# action:source:target (c = copy; source relative to this extension, target relative to /usr/local/ispconfig)
+c:server/plugins/redis_instance_plugin.inc.php:server/plugins-enabled/redis_instance_plugin.inc.php
+c:server/lib/redis_ispconfig.inc.php:server/lib/classes/redis_ispconfig.inc.php
+c:server/cron.d/600-redis_stats.inc.php:server/lib/classes/cron.d/600-redis_stats.inc.php
+c:interface/web/sites/redis_instance_list.php:interface/web/sites/redis_instance_list.php
+c:interface/web/sites/redis_instance_edit.php:interface/web/sites/redis_instance_edit.php
+c:interface/web/sites/redis_instance_del.php:interface/web/sites/redis_instance_del.php
+c:interface/web/sites/form/redis_instance.tform.php:interface/web/sites/form/redis_instance.tform.php
+c:interface/web/sites/list/redis_instance.list.php:interface/web/sites/list/redis_instance.list.php
+c:interface/web/sites/templates/redis_instance_edit.htm:interface/web/sites/templates/redis_instance_edit.htm
+c:interface/web/sites/templates/redis_instance_list.htm:interface/web/sites/templates/redis_instance_list.htm
+c:interface/web/sites/lib/menu.d/redis.menu.php:interface/web/sites/lib/menu.d/redis.menu.php
+c:interface/web/sites/lib/lang/en_redis_instance.lng:interface/web/sites/lib/lang/en_redis_instance.lng
+c:interface/web/sites/lib/lang/en_redis_instance_list.lng:interface/web/sites/lib/lang/en_redis_instance_list.lng
+c:interface/web/sites/lib/lang/de_redis_instance.lng:interface/web/sites/lib/lang/de_redis_instance.lng
+c:interface/web/sites/lib/lang/de_redis_instance_list.lng:interface/web/sites/lib/lang/de_redis_instance_list.lng
+c:interface/web/sites/lib/lang/pl_redis_instance.lng:interface/web/sites/lib/lang/pl_redis_instance.lng
+c:interface/web/sites/lib/lang/pl_redis_instance_list.lng:interface/web/sites/lib/lang/pl_redis_instance_list.lng

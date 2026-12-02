@@ -1,0 +1,8 @@
+<?php
+$wb['list_head_txt'] = 'Redis';
+$wb['list_desc_txt'] = 'Private Redis instance per website, reachable only by the website user through a unix socket.';
+$wb['active_txt'] = 'Active';
+$wb['parent_domain_id_txt'] = 'Website';
+$wb['system_user_txt'] = 'User';
+$wb['maxmemory_txt'] = 'Memory limit';
+$wb['add_new_record_txt'] = 'Add Redis instance';

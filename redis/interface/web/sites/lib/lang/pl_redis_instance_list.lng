@@ -1,0 +1,8 @@
+<?php
+$wb['list_head_txt'] = 'Redis';
+$wb['list_desc_txt'] = 'Prywatna instancja Redis dla strony, dostępna tylko dla użytkownika strony przez unix socket.';
+$wb['active_txt'] = 'Aktywny';
+$wb['parent_domain_id_txt'] = 'Strona';
+$wb['system_user_txt'] = 'Użytkownik';
+$wb['maxmemory_txt'] = 'Limit pamięci';
+$wb['add_new_record_txt'] = 'Dodaj instancję Redis';

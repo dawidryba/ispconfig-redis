@@ -1,0 +1,29 @@
+[Unit]
+Description=Redis for ISPConfig website user %i
+After=network.target
+
+[Service]
+Type=notify
+NotifyAccess=main
+User=%i
+ExecStart=/usr/bin/redis-server /etc/redis-ispconfig/%i.conf
+RuntimeDirectory=redis-ispconfig/%i
+RuntimeDirectoryMode=0700
+Restart=on-failure
+RestartSec=5
+LimitNOFILE=1024
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateNetwork=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX
+RestrictNamespaces=yes
+LockPersonality=yes
+
+[Install]
+WantedBy=multi-user.target

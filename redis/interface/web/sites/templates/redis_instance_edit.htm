@@ -1,0 +1,141 @@
+<div class="form-group">
+    <label for="parent_domain_id" class="col-sm-3 control-label">{tmpl_var name='parent_domain_id_txt'}</label>
+    <div class="col-sm-9">
+        <tmpl_if name="edit_disabled">
+            <select name="parent_domain_id" id="parent_domain_id" class="form-control" disabled="disabled">
+                {tmpl_var name='parent_domain_id'}
+            </select>
+            <input type="hidden" name="parent_domain_id" value="{tmpl_var name='parent_domain_id_value'}" />
+        <tmpl_else>
+            <select name="parent_domain_id" id="parent_domain_id" class="form-control">
+                {tmpl_var name='parent_domain_id'}
+            </select>
+        </tmpl_if>
+    </div>
+</div>
+<div class="form-group">
+    <label for="maxmemory" class="col-sm-3 control-label">{tmpl_var name='maxmemory_txt'}</label>
+    <div class="col-sm-9">
+        <tmpl_if name="is_admin">
+            <select name="maxmemory" id="maxmemory" class="form-control">
+                {tmpl_var name='maxmemory'}
+            </select>
+        <tmpl_else>
+            <p class="form-control-static">{tmpl_var name='maxmemory_value'} MB</p>
+            <p class="formHint">{tmpl_var name='maxmemory_hint_txt'}</p>
+        </tmpl_if>
+    </div>
+</div>
+<div class="form-group">
+    <label for="maxmemory_policy" class="col-sm-3 control-label">{tmpl_var name='maxmemory_policy_txt'}</label>
+    <div class="col-sm-9">
+        <select name="maxmemory_policy" id="maxmemory_policy" class="form-control">
+            {tmpl_var name='maxmemory_policy'}
+        </select>
+        <p class="formHint">{tmpl_var name='maxmemory_policy_hint_txt'}</p>
+    </div>
+</div>
+<div class="form-group">
+    <label class="col-sm-3 control-label">{tmpl_var name='active_txt'}</label>
+    <div class="col-sm-9">
+        {tmpl_var name='active'}
+    </div>
+</div>
+
+<tmpl_if name="edit_disabled">
+<p class="fieldset-legend">{tmpl_var name='connection_txt'}</p>
+<div class="form-group">
+    <label class="col-sm-3 control-label">{tmpl_var name='socket_path_txt'}</label>
+    <div class="col-sm-9">
+        <p class="form-control-static"><code>{tmpl_var name='socket_path'}</code></p>
+        <p class="formHint">{tmpl_var name='socket_hint_txt'}</p>
+    </div>
+</div>
+<div class="form-group">
+    <label class="col-sm-3 control-label">W3 Total Cache</label>
+    <div class="col-sm-9"><pre>{tmpl_var name='snippet_w3tc'}</pre></div>
+</div>
+<div class="form-group">
+    <label class="col-sm-3 control-label">Redis Object Cache (wp-config.php)</label>
+    <div class="col-sm-9"><pre>{tmpl_var name='snippet_wp_redis'}</pre></div>
+</div>
+<div class="form-group">
+    <label class="col-sm-3 control-label">{tmpl_var name='php_sessions_txt'}</label>
+    <div class="col-sm-9">
+        <pre>{tmpl_var name='snippet_session'}</pre>
+        <p class="formHint">{tmpl_var name='php_sessions_hint_txt'}</p>
+    </div>
+</div>
+
+<p class="fieldset-legend">{tmpl_var name='statistics_txt'}</p>
+<p>
+    <tmpl_if name="range_7d">
+        <a href="#" data-load-content="sites/redis_instance_edit.php?id={tmpl_var name='id'}">{tmpl_var name='range_24h_txt'}</a> | <b>{tmpl_var name='range_7d_txt'}</b>
+    <tmpl_else>
+        <b>{tmpl_var name='range_24h_txt'}</b> | <a href="#" data-load-content="sites/redis_instance_edit.php?id={tmpl_var name='id'}&range=7d">{tmpl_var name='range_7d_txt'}</a>
+    </tmpl_if>
+</p>
+<tmpl_if name="has_stats">
+<div class="table-wrapper">
+<table class="table">
+    <tbody>
+        <tr><td>{tmpl_var name='stats_memory_txt'}</td><td>{tmpl_var name='stats_used'} MB / {tmpl_var name='stats_max'} MB ({tmpl_var name='stats_used_pct'}%)</td></tr>
+        <tr><td>{tmpl_var name='stats_keys_txt'}</td><td>{tmpl_var name='stats_keys'}</td></tr>
+        <tr><td>{tmpl_var name='stats_hit_ratio_txt'}</td><td>{tmpl_var name='stats_hit_ratio'}%</td></tr>
+        <tr><td>{tmpl_var name='stats_evicted_txt'}</td><td>{tmpl_var name='stats_evicted'}</td></tr>
+        <tr><td>{tmpl_var name='stats_clients_txt'}</td><td>{tmpl_var name='stats_clients'}</td></tr>
+        <tr><td>{tmpl_var name='stats_uptime_txt'}</td><td>{tmpl_var name='stats_uptime'} h</td></tr>
+        <tr><td>{tmpl_var name='stats_time_txt'}</td><td>{tmpl_var name='stats_time'}</td></tr>
+    </tbody>
+</table>
+</div>
+<div style="padding-bottom:10px;"><canvas height="60" id="redis_memory_chart" style="background-color: white;"></canvas></div>
+<div style="padding-bottom:10px;"><canvas height="60" id="redis_hit_chart" style="background-color: white;"></canvas></div>
+<div style="padding-bottom:10px;"><canvas height="60" id="redis_ops_chart" style="background-color: white;"></canvas></div>
+<script>
+(function() {
+    if (typeof Chart === 'undefined') return;
+    var labels = {tmpl_var name='chart_labels'};
+    function draw(id, label, data, color, max) {
+        new Chart(document.getElementById(id).getContext('2d'), {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: label,
+                    data: data,
+                    borderWidth: 1.5,
+                    pointRadius: 0,
+                    spanGaps: false,
+                    tension: 0.3,
+                    borderColor: color,
+                    backgroundColor: color.replace('rgb', 'rgba').replace(')', ', 0.15)'),
+                    fill: true
+                }]
+            },
+            options: {
+                animation: false,
+                interaction: { mode: 'index', intersect: false },
+                scales: {
+                    x: { ticks: { maxTicksLimit: 12, autoSkip: true } },
+                    y: { beginAtZero: true, suggestedMax: max }
+                }
+            }
+        });
+    }
+    draw('redis_memory_chart', '{tmpl_var name="chart_memory_txt"}', {tmpl_var name='chart_memory'}, 'rgb(54, 162, 235)', {tmpl_var name='stats_max'});
+    draw('redis_hit_chart', '{tmpl_var name="chart_hit_ratio_txt"}', {tmpl_var name='chart_hit_ratio'}, 'rgb(75, 192, 192)', 100);
+    draw('redis_ops_chart', '{tmpl_var name="chart_ops_txt"}', {tmpl_var name='chart_ops'}, 'rgb(255, 159, 64)', undefined);
+})();
+</script>
+<tmpl_else>
+<p>{tmpl_var name='no_stats_txt'}</p>
+</tmpl_if>
+</tmpl_if>
+
+<input type="hidden" name="id" value="{tmpl_var name='id'}">
+
+<div class="clear"><div class="right">
+    <button class="btn btn-default formbutton-success" type="button" value="{tmpl_var name='btn_save_txt'}" data-submit-form="pageForm" data-form-action="sites/redis_instance_edit.php">{tmpl_var name='btn_save_txt'}</button>
+    <button class="btn btn-default formbutton-default" type="button" value="{tmpl_var name='btn_cancel_txt'}" data-load-content="sites/redis_instance_list.php">{tmpl_var name='btn_cancel_txt'}</button>
+</div></div>
