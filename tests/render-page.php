@@ -11,7 +11,7 @@ $_SERVER['HTTPS'] = 'on';
 $_SERVER['REQUEST_METHOD'] = 'GET';
 $_SERVER['HTTP_HOST'] = 'localhost';
 $_SERVER['REMOTE_ADDR'] = '127.0.0.1';
-chdir('/usr/local/ispconfig/interface/web/sites');
+$module = basename(getcwd());
 require_once '../../lib/config.inc.php';
 require_once '../../lib/app.inc.php';
 register_shutdown_function(function() { session_abort(); });
@@ -20,8 +20,13 @@ if($typ === 'admin') {
 } else {
 	$user = $app->db->queryOneRecord("SELECT * FROM sys_user WHERE default_group = ?", intval($typ));
 }
-$user['modules'] = 'dashboard,sites';
+$user['modules'] = 'dashboard,' . $module;
 $_SESSION['s']['user'] = $user;
 $_SESSION['s']['language'] = 'pl';
-$_SESSION['s']['module'] = array('name' => 'sites');
+$_SESSION['s']['module'] = array('name' => $module);
+if(getenv('CSRF')) {
+	$_SESSION['_csrf']['test'] = 'test';
+	$_SESSION['_csrf_timeout']['test'] = time() + 60;
+	$_GET['_csrf_id'] = $_GET['_csrf_key'] = $_REQUEST['_csrf_id'] = $_REQUEST['_csrf_key'] = 'test';
+}
 include $page;
