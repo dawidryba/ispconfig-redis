@@ -34,7 +34,7 @@ charts.
 From git, on every ISPConfig server that hosts websites, as root:
 
 ```sh
-git clone https://github.com/OWNER/ispconfig-redis.git
+git clone https://github.com/dawidryba/ispconfig-redis.git
 php ispconfig-redis/bin/install-local.php
 ```
 

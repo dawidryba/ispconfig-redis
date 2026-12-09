@@ -15,7 +15,7 @@
 On every ISPConfig server that hosts websites, as root:
 
 ```sh
-git clone https://github.com/OWNER/ispconfig-redis.git /opt/ispconfig-redis
+git clone https://github.com/dawidryba/ispconfig-redis.git /opt/ispconfig-redis
 php /opt/ispconfig-redis/bin/install-local.php
 ```
 
