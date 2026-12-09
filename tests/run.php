@@ -27,6 +27,11 @@ check('maxmemory lower bound', redis_ispconfig::maxmemory(0) === 16);
 check('maxmemory upper bound', redis_ispconfig::maxmemory(999999) === 65536);
 check('memory_max adds headroom', redis_ispconfig::memory_max(256) === 448);
 
+check('channel acl 6.0', !redis_ispconfig::has_channel_acl('Redis server v=6.0.16 sha=00000000:0 malloc=jemalloc-5.2.1 bits=64'));
+check('channel acl 6.2', redis_ispconfig::has_channel_acl('Redis server v=6.2.0 sha=0'));
+check('channel acl valkey 8', redis_ispconfig::has_channel_acl('Valkey server v=8.1.1 sha=0'));
+check('channel acl unknown', redis_ispconfig::has_channel_acl(''));
+check('config without channels', strpos(redis_ispconfig::build_config('web1', 64, 'allkeys-lru', false), '&*') === false);
 $conf = redis_ispconfig::build_config('web39', 256, 'allkeys-lfu');
 check('no tcp port', strpos($conf, "port 0\n") === 0);
 check('socket path', strpos($conf, "unixsocket /run/redis-ispconfig/web39/redis.sock\n") !== false);

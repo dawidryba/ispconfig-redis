@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1 – 2026-12-09
+
+- Redis 6.0 (Ubuntu 22.04): leave out channel permissions (`&*`), which 6.0 rejects; instances failed to start.
+- Log an error when a Redis instance fails to start instead of reporting it as applied.
+
 ## 1.1.0 – 2026-12-02
 
 - Statistics every 5 minutes (memory, keys, hit ratio, evictions, clients, commands/s), kept for 8 days.

@@ -26,7 +26,8 @@ charts.
 - ISPConfig 3.3 or newer (extension framework), single server or multi-server.
 - Debian or Ubuntu with systemd. The installer adds `redis-server` and `phpX.Y-redis` for every installed PHP-FPM
   version through `apt-get`; on other systems install them yourself.
-- Redis 6 or newer (ACL support).
+- Redis 6.0 or newer, or Valkey (ACL support). On Redis 6.0 (Ubuntu 22.04) channel permissions are left out, because
+  6.0 allows all channels anyway.
 
 ## Install
 

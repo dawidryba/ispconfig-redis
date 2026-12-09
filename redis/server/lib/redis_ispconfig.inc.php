@@ -32,7 +32,16 @@ class redis_ispconfig {
 		return intval(self::maxmemory($mb) * 1.5) + 64;
 	}
 
-	public static function build_config($user, $maxmemory, $policy) {
+	/**
+	 * @return bool true when the Redis/Valkey version in `redis-server --version` output knows channel permissions (6.2+)
+	 */
+	public static function has_channel_acl($version_output) {
+		if(!preg_match('/v=([0-9]+\.[0-9]+(?:\.[0-9]+)?)/', (string)$version_output, $m)) return true;
+
+		return version_compare($m[1], '6.2', '>=');
+	}
+
+	public static function build_config($user, $maxmemory, $policy, $channel_acl = true) {
 		$dir = self::RUN_DIR . '/' . $user;
 
 		return "port 0\n"
@@ -48,7 +57,7 @@ class redis_ispconfig {
 			. "maxclients 256\n"
 			. "maxmemory " . self::maxmemory($maxmemory) . "mb\n"
 			. "maxmemory-policy " . self::policy($policy) . "\n"
-			. "user default on nopass ~* &* +@all -@admin -debug -module -monitor\n";
+			. "user default on nopass ~* " . ($channel_acl ? "&* " : "") . "+@all -@admin -debug -module -monitor\n";
 	}
 
 	/**

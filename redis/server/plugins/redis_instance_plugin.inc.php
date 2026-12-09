@@ -61,7 +61,7 @@ class redis_instance_plugin {
 		$policy = isset($rec['maxmemory_policy']) ? $rec['maxmemory_policy'] : 'allkeys-lru';
 		if(!is_dir(redis_ispconfig::CONF_DIR)) mkdir(redis_ispconfig::CONF_DIR, 0755, true);
 		$conf_file = redis_ispconfig::CONF_DIR . '/' . $user . '.conf';
-		file_put_contents($conf_file, redis_ispconfig::build_config($user, $rec['maxmemory'], $policy));
+		file_put_contents($conf_file, redis_ispconfig::build_config($user, $rec['maxmemory'], $policy, redis_ispconfig::has_channel_acl(shell_exec('redis-server --version 2>/dev/null'))));
 		chmod($conf_file, 0644);
 
 		$dropin_dir = redis_ispconfig::UNIT_DIR . '/' . redis_ispconfig::unit($user) . '.d';
@@ -71,6 +71,10 @@ class redis_instance_plugin {
 		$app->system->exec_safe('systemctl daemon-reload');
 		$app->system->exec_safe('systemctl enable ?', redis_ispconfig::unit($user));
 		$app->system->exec_safe('systemctl restart ?', redis_ispconfig::unit($user));
+		if($app->system->last_exec_retcode() != 0) {
+			$app->log('Redis: ' . redis_ispconfig::unit($user) . ' failed to start, see journalctl -u ' . redis_ispconfig::unit($user), LOGLEVEL_ERROR);
+			return;
+		}
 		$app->log('Redis: ' . redis_ispconfig::unit($user) . ' applied', LOGLEVEL_DEBUG);
 	}
 
